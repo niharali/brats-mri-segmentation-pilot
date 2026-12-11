@@ -1,0 +1,16 @@
+# Local environments and notebook checkpoints
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Downloaded scans, local execution outputs, and credentials
+*.nii
+*.nii.gz
+*.dcm
+*.joblib
+data/
+local_runs/
+.env
+.env.*
+kaggle.json
