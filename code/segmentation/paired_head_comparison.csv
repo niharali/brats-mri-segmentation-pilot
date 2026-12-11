@@ -1,0 +1,4 @@
+region,direction,subjects,training_seeds,mean_delta,ci95_low,ci95_high,exact_paired_signflip_p,holm_p
+WT,simulated VQC minus parameter-matched classical head,8,5,0.0033140237180272975,-0.00932736898081611,0.014947834999666955,0.640625,0.640625
+TC,simulated VQC minus parameter-matched classical head,8,5,-0.03301176590669125,-0.06720636040513908,-0.00462897308095471,0.09375,0.1875
+ET,simulated VQC minus parameter-matched classical head,8,5,-0.030795540593354553,-0.04685418608565053,-0.015222665640743609,0.015625,0.046875

@@ -1,0 +1,13 @@
+{
+  "n_test_subjects": 8,
+  "evaluated_brain_voxels": 1546870,
+  "sum_reference_wt_voxels": 119688,
+  "max_additivity_error": 1.7881393432617188e-07,
+  "macro_shap_descending_deletion_auc": 0.02632404665928334,
+  "macro_mean_random_order_deletion_auc": 0.08120603300631046,
+  "macro_deletion_auc_difference_shap_minus_random": -0.05488198949024081,
+  "median_read_and_preprocess_mri_seconds": 0.07399494400306139,
+  "median_whole_grid_shap_and_deletion_seconds": 7.5006423855011235,
+  "median_local_mri_to_explanation_and_deletion_seconds": 7.58817023850861,
+  "scope": "Four input contrasts as groups, fixed zero standardized intensity reference for each omitted channel, 16 coalitions, WT marginal probability at each brain voxel, single trained primary hybrid seed; all 24 random deletion orders averaged per voxel. Runtime includes local image reading, normalization, patch construction, all coalition predictions, Shapley decomposition and deletion arithmetic; excludes disk writes, network and UI."
+}

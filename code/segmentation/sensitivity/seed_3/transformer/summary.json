@@ -1,0 +1,24 @@
+{
+  "model": "transformer",
+  "train_subjects": 16,
+  "test_subjects": 8,
+  "train_voxels": 38438,
+  "train_voxel_label_counts": {
+    "0": 30099,
+    "1": 2277,
+    "2": 3531,
+    "3": 2531
+  },
+  "parameters": 1072,
+  "epochs": 8,
+  "model_seed": 3,
+  "training_wall_seconds": 1.8352550519921351,
+  "regional_macro_dice": {
+    "WT": 0.7401649853555062,
+    "TC": 0.6369610223596136,
+    "ET": 0.6888615896421423
+  },
+  "mean_subject_wt_brier": 0.03125499024472664,
+  "mean_subject_wt_ece10": 0.039471969695014375,
+  "median_subject_patch_to_prediction_seconds": 0.4335412255022675
+}

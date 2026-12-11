@@ -1,0 +1,33 @@
+{
+  "scope": "Secondary exploratory analysis of the saved fixed ExtraTrees MRI baseline",
+  "n_held_out_subjects": 8,
+  "n_modalities": 4,
+  "modalities": [
+    "t1c",
+    "t1n",
+    "t2f",
+    "t2w"
+  ],
+  "mean_patient_WT_Brier": 0.021221382189161805,
+  "mean_patient_WT_ECE_10": 0.03391000297173147,
+  "calibration_domain": "3D stride-two grid, image-defined foreground, binary event any tumor",
+  "perturbation": "Set the normalized and two smoothed feature channels for a single MRI contrast to zero. Original brain support held fixed. No refit.",
+  "comparison": "Paired patient-level neutralized minus intact on identical scans. Higher Dice is preferable. Lower Brier and ECE are preferable.",
+  "resampling": {
+    "unit": "patient",
+    "replicates": 2000,
+    "seed": 20261212,
+    "method": "paired percentile bootstrap; exploratory unadjusted intervals"
+  },
+  "reproducibility": "Intact confusion sufficient statistics and per-patient calibration reproduced prior to perturbation.",
+  "versions": {
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  },
+  "n_foreground_voxels": 1546870,
+  "n_WT_voxels": 119688,
+  "mean_patient_WT_prevalence_in_foreground": 0.07653568910633239
+}

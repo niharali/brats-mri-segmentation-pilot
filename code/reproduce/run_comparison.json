@@ -1,0 +1,17 @@
+{
+  "verified_input_digests": 120,
+  "matched_neural_splits": 25,
+  "matched_fitted_weight_sets": 25,
+  "matched_neural_subject_region_rows": 600,
+  "original_forest_subject_region_rows": 24,
+  "patch_matched_forest_subject_region_rows": 24,
+  "paired_head_statistics_match": true,
+  "attribution_subject_statistics_match": true,
+  "patch_matched_forest_wt_calibration_matches": true,
+  "regional_calibration_summary_matches": true,
+  "float_tolerance": 1e-06,
+  "original_forest_median_wall_ms": 496.163501,
+  "replay_forest_median_wall_ms": 457.7222155,
+  "original_hybrid_shap_median_wall_seconds": 7.58817023850861,
+  "replay_hybrid_shap_median_wall_seconds": 7.553655425501347
+}

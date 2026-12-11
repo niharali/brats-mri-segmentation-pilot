@@ -1,0 +1,25 @@
+{
+  "study": "Sajit Pasha post-review BraTS pilot",
+  "revision_date": "2026-12-11",
+  "source": "Brats2023, author-accessible Google Drive copy",
+  "source_folders": 1251,
+  "source_subject_prefixes": 1133,
+  "incomplete_visits": 3,
+  "archived_audit_eligible_subjects": 1130,
+  "source_payload_verification": "pilot sample only",
+  "selected_subjects": 24,
+  "train_subjects": 16,
+  "heldout_subjects": 8,
+  "selected_file_count": 120,
+  "trained_models": {
+    "fixed_forest": 1,
+    "neural_fits": 25,
+    "optimization_seeds": 5
+  },
+  "archive_contains_source_mri": false,
+  "unit_of_evaluation": "participant",
+  "grid": "every second voxel along all three axes",
+  "primary_seed": 20261211,
+  "matched_head_summary": "segmentation/paired_head_comparison.csv",
+  "group_shap_scope": "Four input contrasts as groups, fixed zero standardized intensity reference for each omitted channel, 16 coalitions, WT marginal probability at each brain voxel, single trained primary hybrid seed; all 24 random deletion orders averaged per voxel. Runtime includes local image reading, normalization, patch construction, all coalition predictions, Shapley decomposition and deletion arithmetic; excludes disk writes, network and UI."
+}

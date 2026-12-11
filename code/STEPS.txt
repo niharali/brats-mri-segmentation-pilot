@@ -1,0 +1,75 @@
+BraTS MRI segmentation pilot
+============================
+Run commands from the directory containing this file. Start with Python 3.12
+(the independent repeat used 3.12.16). Keep archived files in place. Fresh
+outputs go in a separate directory beside the project.
+
+1. Prepare the environment
+
+   python -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements.txt
+
+   On Windows PowerShell, activate with .\.venv\Scripts\Activate.ps1 .
+   The requirements file is used by the scripts and the notebook replay.
+   A CPU is sufficient. The neural implementation uses NumPy.
+
+2. View or rerun the notebook without downloading images
+
+   Open BraTS_Reviewer_Analysis.ipynb in a notebook viewer. Tables and two
+   aggregate plots are embedded. To re-execute every analytical cell with
+   the bundled records and retain its outputs, run:
+
+   python replay_notebook.py --out ../BraTS_analysis_replay.ipynb
+
+   The replay executes the cells in IPython and writes a new version-4
+   notebook. Subject-count tables are used to reconstruct Dice and the paired
+   statistical comparisons. Use a new output name on each repeat.
+
+3. Rerun from the MRI volumes
+
+   Obtain the source through authorized BraTS access. Replace /path/to/Brats2023
+   with the directory containing the BraTS-GLI-xxxxx-000 first-visit folders.
+   Each visit requires t1n, t1c, t2w, t2f, and seg NIfTI files. This release
+   records container hashes for its 120 uncompressed files. For a .nii.gz
+   copy, preserve the original inputs, decompress into a separate directory
+   and compare hashes. Investigate differences before comparing results.
+
+   python reproduce_study.py --data "/path/to/Brats2023" --out "../brats_fresh" --jobs 1
+
+   Use a fresh output path outside both the code and scan directories.
+   The default links only the selected scans, then checks their SHA-256
+   digests. Add --copy on a system without symlink support. The 120 source
+   volumes total about 2.5 GiB; --copy duplicates those selected files.
+   --jobs 1 through --jobs 4 controls simultaneous neural fits. The original
+   forest uses two threads and the neural models use one BLAS thread per fit.
+
+   Sequence: verify data, refit the smoothed-feature forest, time it,
+   refit the patch-matched forest, check gradients, retrain five neural
+   variants with five seeds, generate the paired tables, run regional
+   calibration and local patch deletion, perturb the original forest,
+   compute grouped Shapley values, then build the study figures.
+   Keep fresh/selected, forest.joblib and individual-level image outputs
+   local. These files are generated under the directory named by --out.
+
+4. Compare the new run to the archived results, then open its notebook
+
+   python compare_rerun.py --results "../brats_fresh" --receipt "../brats_fresh/replay_comparison.json"
+   python replay_notebook.py --results "../brats_fresh" --out "../brats_fresh/analysis.ipynb"
+
+   The comparison checks splits, case IDs, image hashes, region counts,
+   neural weight arrays, regional calibration and attribution summaries.
+   Timings are reported separately because they depend on system load.
+   The original and repeat medians are recorded in reproduce/run_comparison.json.
+
+5. Run only the two additional reviewer analyses, if desired
+
+   The following use a source MRI directory containing the selected cases.
+   Choose output directories that do not already exist.
+
+   python matched_forest/evaluate.py --data "/path/to/Brats2023" --cases reproduce/selected_cases.txt --out "../new_patch_forest"
+   python regional_calibration/evaluate.py --data "/path/to/Brats2023" --model-dir segmentation/results/hybrid --out "../new_regional_calibration"
+
+   The second command consumes the archived primary hybrid checkpoint.
+   The main reproduction command consumes the freshly fitted primary checkpoint.
+   For individual program options, run a script with --help.

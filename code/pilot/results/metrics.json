@@ -1,0 +1,48 @@
+{
+  "model": "ExtraTrees voxel classifier, fixed CPU reference",
+  "n_train_subjects": 16,
+  "n_test_subjects": 8,
+  "n_training_voxels": 516300,
+  "label_counts_training": [
+    451527,
+    14586,
+    31702,
+    18485
+  ],
+  "subject_macro_dice": {
+    "WT": {
+      "n_defined": 8,
+      "mean": 0.7406177797152692,
+      "median": 0.8544166660732899,
+      "mean_ci_95_subject_bootstrap_percentile": [
+        0.5941345514534848,
+        0.8690824703511244
+      ]
+    },
+    "TC": {
+      "n_defined": 8,
+      "mean": 0.6874112121582228,
+      "median": 0.6888582951187374,
+      "mean_ci_95_subject_bootstrap_percentile": [
+        0.5880165315256979,
+        0.7744387816836935
+      ]
+    },
+    "ET": {
+      "n_defined": 8,
+      "mean": 0.7208407489193618,
+      "median": 0.7684030732229594,
+      "mean_ci_95_subject_bootstrap_percentile": [
+        0.6199540830101877,
+        0.8056392124006987
+      ]
+    }
+  },
+  "subject_macro_whole_tumor_calibration": {
+    "brier": 0.021221382189161805,
+    "ece_10_bins": 0.03391000297173147
+  },
+  "bootstrap": "2000 resamples of held-out subjects, percentile 95%, fixed SEED; omit when under five defined subjects",
+  "run_seconds_including_io": 14.46,
+  "scope": "Selected local cases only; exploratory Dice on a fixed 2x subsampled grid; no independent validation cohort or hyperparameter selection."
+}

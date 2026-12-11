@@ -1,0 +1,24 @@
+{
+  "model": "cnn",
+  "train_subjects": 16,
+  "test_subjects": 8,
+  "train_voxels": 38438,
+  "train_voxel_label_counts": {
+    "0": 30099,
+    "1": 2277,
+    "2": 3531,
+    "3": 2531
+  },
+  "parameters": 256,
+  "epochs": 8,
+  "model_seed": 1,
+  "training_wall_seconds": 0.5631299369997578,
+  "regional_macro_dice": {
+    "WT": 0.7732335485988537,
+    "TC": 0.5998653790687114,
+    "ET": 0.6471757107101347
+  },
+  "mean_subject_wt_brier": 0.029202470423738424,
+  "mean_subject_wt_ece10": 0.0476752907128587,
+  "median_subject_patch_to_prediction_seconds": 0.2413750780033297
+}

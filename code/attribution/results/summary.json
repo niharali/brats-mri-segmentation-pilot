@@ -1,0 +1,31 @@
+{
+  "architecture": "hybrid",
+  "checkpoint_sha256": "8508faf9179a1b66731a1bba5708aff2e7736b07d075d9c8e4608d148180fe6e",
+  "model_seed": 20261211,
+  "analysis_seed": 20261212,
+  "subjects": 8,
+  "analyzed_patches": 768,
+  "n_eligible_predicted_positive": 139926,
+  "equal_weight_subject_means": {
+    "trained_derivative_auc": 0.40666333987795067,
+    "random_order_auc": 0.5175731400177302,
+    "random_weight_derivative_auc": 0.543607488536118,
+    "center_first_auc": 0.46023137052128094,
+    "random_minus_trained_auc": 0.11090980013977955,
+    "center_minus_trained_auc": 0.053568030643330225,
+    "random_weight_minus_trained_auc": 0.13694414865816734,
+    "mean_trained_vs_randomweight_spearman": -0.16883893628551783,
+    "fraction_center_ranked_first": 0.2799479166666667
+  },
+  "random_minus_trained_2000_subject_bootstrap_percentile_95ci": [
+    0.10262363288992962,
+    0.12130588674062212
+  ],
+  "subjects_with_lower_trained_auc_than_random_order": 8,
+  "subjects_with_lower_trained_auc_than_center_first": 8,
+  "subjects_with_lower_trained_auc_than_random_weights": 8,
+  "selection": "Up to 96 uniform random patches whose trained model whole tumor probability >= 0.5 per subject from full MRI-derived foreground; ground-truth label not used",
+  "ranking": "signed directional gradient-times-input approximation (central multiplicative step 0.005) of WT probability per token, all four channels jointly",
+  "deletion": "set selected tokens to zero in standardized space, cumulatively 0 through 9; calculate trapezoidal area under the probability curve on [0,1]. Lower AUC indicates faster confidence loss.",
+  "controls": "16 random permutations per patch; untrained independent same-architecture checkpoint rankings on original inputs; center-first averaged over 16 random orderings of remaining tokens. Evaluate all deletions with original trained network."
+}

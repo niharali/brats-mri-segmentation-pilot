@@ -1,0 +1,42 @@
+{
+  "subjects": 8,
+  "timed_runs": 24,
+  "passes_per_subject": 3,
+  "warmup": "one untimed local volume through the full code path",
+  "input": "four NIfTI MRI volumes per visit, local filesystem, 3D stride-two grid",
+  "timed_from": "first MRI input load",
+  "timed_to": "decoded volumetric segmentation in memory",
+  "operating_context": "shared CPU, warmed process, file cache not flushed; descriptive wall time",
+  "cpu_reported": "AMD EPYC 7763 64-Core Processor",
+  "model_threads": 2,
+  "visible_cpus": 9,
+  "output_excludes": [
+    "reference masks",
+    "XAI work",
+    "disk output",
+    "network/API",
+    "clinical dashboard",
+    "GPU",
+    "quantum circuit"
+  ],
+  "milliseconds_all_timed_runs": {
+    "read_and_prepare_ms": {
+      "median": 265.9859185,
+      "p95": 337.4635853,
+      "min": 228.383405,
+      "max": 380.883607
+    },
+    "forest_and_decode_ms": {
+      "median": 226.5639425,
+      "p95": 266.39174284999996,
+      "min": 198.782807,
+      "max": 290.729715
+    },
+    "total_ms": {
+      "median": 496.163501,
+      "p95": 594.2302135499999,
+      "min": 438.050025,
+      "max": 610.088308
+    }
+  }
+}
