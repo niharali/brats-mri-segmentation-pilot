@@ -1,14 +1,15 @@
 # BraTS MRI segmentation pilot
 
-This project implements a participant-level comparison of glioma segmentation models and two perturbation analyses on a BraTS 2023 Adult Glioma cohort. The internal pilot uses 24 selected first visits, 16 for training and eight for evaluation. It samples every second voxel along all three axes of the 1 mm source grid. Whole tumor (WT) comprises labels 1, 2 and 3, tumor core (TC) comprises 1 and 3, and enhancing tumor (ET) is label 3.
+This project compares adult glioma MRI segmentation models, their explanations and CPU inference time using BraTS 2023. The original pilot used 16 subjects for training and eight for testing. A second evaluation used 16 additional first visits from the same collection and compared working-grid and native-grid masks. The primary working grid samples every second voxel along all three axes of the 1 mm source grid. Whole tumor (WT) comprises labels 1, 2 and 3, tumor core (TC) comprises 1 and 3, and enhancing tumor (ET) is label 3.
 
-Open **BraTS_Reviewer_Analysis.ipynb** to view the executed results. The stored tables and plots include Dice, the matched-head test, model calibration and perturbation outcomes, and recorded wall times. **STEPS.txt** gives exact commands for an output-bearing replay from saved records and a separate run starting with MRI volumes.
+Open **BraTS_Reviewer_Analysis.ipynb** to view the executed results. The notebook contains the original and revised results. **STEPS.txt** explains how to replay it from the bundled measurements, rerun the new analyses using MRI files, or refit the original models. **requirements.txt** contains the pinned Python dependencies.
 
 ## Findings on the eight test participants
 
 | Model | Training protocol | WT Dice | TC Dice | ET Dice |
 | --- | --- | ---: | ---: | ---: |
 | Extra Trees with smoothed features | Reference, 516,300 training centers | 0.741 | 0.687 | 0.721 |
+| Compact 3-D U-Net | One fit with 2,628 parameters, 16 training subjects | 0.632 | 0.339 | 0.250 |
 | Extra Trees on the neural patches | Same 38,438 four-channel patches as neural fits | 0.790 | 0.711 | 0.757 |
 | Local CNN | Five optimization seeds | 0.771 | 0.608 | 0.649 |
 | Local attention | Five optimization seeds | 0.736 | 0.609 | 0.675 |
@@ -16,9 +17,20 @@ Open **BraTS_Reviewer_Analysis.ipynb** to view the executed results. The stored 
 | Hybrid with classical head | Five optimization seeds, 1,352 parameters | 0.744 | 0.621 | 0.677 |
 | Hybrid with simulated circuit head | Five optimization seeds, 1,352 parameters | 0.748 | 0.588 | 0.646 |
 
-The table gives unweighted means across subjects. Each neural architecture also averages the five seeds. The patch-matched Extra Trees model had the highest observed Dice in each region in this cohort. The comparison of circuit and classical heads used the same patch sampling, backbone and training settings. The simulated head changed Dice by +0.0033 (WT), −0.0330 (TC) and −0.0308 (ET). The Holm-adjusted sign-flip p-values were 0.641, 0.188 and 0.047. The test set contained eight participants across all seeds.
+The table gives unweighted means across subjects. The local patch neural architectures average five optimization seeds. The volumetric model uses the single seed in its protocol. The patch-matched Extra Trees model had the highest observed Dice in each region in this cohort. The comparison of circuit and classical heads used the same patch sampling, backbone and training settings. The simulated head changed Dice by +0.0033 (WT), −0.0330 (TC) and −0.0308 (ET). The Holm-adjusted sign-flip p-values were 0.641, 0.188 and 0.047. The test set contained eight participants across all seeds.
 
 For WT, the patch-matched forest obtained Brier 0.0243 and ECE10 0.0480. The smoothed-feature forest obtained 0.0212 and 0.0339. For the fixed primary CNN–attention hybrid, WT, TC and ET Brier scores were 0.0284, 0.0175 and 0.0075. Ten-bin expected calibration errors were 0.0352, 0.0276 and 0.0105. The notebook reports regional foreground prevalence with these measures. In 768 predicted-positive patches, gradient × input deletion gave mean probability–deletion area 0.4067 compared with 0.5176 for random ranks. Grouped Shapley and contrast neutralization assess different interventions. These data support internal model comparisons and controlled input perturbations. The study collected no clinician ratings or external test results.
+
+## Results on the 16 additional subjects
+
+| Model and evaluation grid | WT Dice | TC Dice | ET Dice |
+| --- | ---: | ---: | ---: |
+| Extra Trees on the neural patches, working grid | 0.761 | 0.580 | 0.668 |
+| Primary CNN–attention hybrid, working grid | 0.681 | 0.508 | 0.618 |
+| Primary CNN–attention hybrid, native grid | 0.680 | 0.507 | 0.617 |
+| Compact 3-D U-Net, working grid | 0.568 | 0.317 | 0.236 |
+
+Scores are case-level means on the same subjects. The supplemental subject IDs and file digests are recorded in `unseen_evaluation/results/`. The 3-D comparator uses the original 16 training subjects with its own spatial context, sampling and training schedule. Its results describe this specific fit. The native-grid calculation applied the frozen hybrid to eight interleaved phases of the grid and verified the origin phase against its archived working-grid counts.
 
 ## Inputs and data access
 
@@ -37,7 +49,14 @@ The cohort inventory records 1,251 named visits from 1,133 subject IDs. A pre-ex
 | `segmentation/` | Local CNN, attention, hybrid and matched heads, their analytic gradients, 25 fitted weight sets and training histories, held-out counts, timings and Shapley outputs. |
 | `interpretation/` | Original forest calibration, MRI contrast neutralization, CPU timing and per-subject records. |
 | `regional_calibration/` | Nested-region probability scoring, ten-bin reliability and patient-bootstrap intervals for the primary hybrid. |
-| `attribution/` | Spatial gradient × input, deletion controls and per-subject sensitivity statistics. |
+| `attribution/`, `explanation_audit/` | Gradient × input attribution, local deletion and repeated control evaluations. |
+| `reproduce_revision.py` | Run the review analyses into a fresh directory and record each stage and verified input count. With no scans supplied, run the checks supported by archived records. |
+| `baseline_comparison/`, `volumetric_baseline/` | Compare the patch forest with the hybrid on paired original test subjects and train a compact volumetric 3-D U-Net. |
+| `unseen_evaluation/` | Select 16 additional subjects disjoint from the pilot, evaluate frozen models and compute native-grid overlap for the primary hybrid. |
+| `circuit_audit/` | Check circuit values and analytic derivatives independently, then compare explanations from matched heads. |
+| `domain_shift/`, `regional_calibration/selective_error.py` | Measure the effect of Gaussian blur on held-out scans and calculate confidence-based error and coverage from regional reliability counts. |
+| `local_service/` | Benchmark a loopback HTTP request with segmentation, attribution, overlay creation and client receipt. |
+| `external_validation/`, `reader_study/` | Prospective external-cohort intake and a controlled reader-study protocol with blank forms, allocation and analysis code. |
 
 The distributed files include code, pseudonymous challenge IDs, derived statistics, aggregate plots and fitted neural weights. Access-controlled scans and masks stay with the dataset provider. Running the full image pipeline generates additional local outputs, including a held-out segmentation illustration and numerical point examples.
 
@@ -47,4 +66,4 @@ The recorded primary fit used seed 20261211. Sensitivity runs used seeds 1, 2, 3
 
 The fresh execution represented in `reproduce/run_comparison.json` started from the MRI files. It matched 120 file hashes, 25 neural weight sets, 600 neural and 48 forest subject-region records and the checked inference summaries. The source analyses recorded 496.2 ms as the median forest volume time and 7.59 s for the hybrid grouped attribution and deletion computation including image reads. The separate repeat measured 457.7 ms and 7.55 s. Use the measurements for the run and timing boundary described in the paper. Clinical network, viewer and human review time fall outside both measurements.
 
-The patient-bootstrap intervals describe sampling variability in these eight test participants. The label regions are nested, and their probabilities refer to the image-defined foreground. Each perturbation uses a specified zero reference. The study provides no estimate of diagnostic safety, explanation usefulness to clinicians, or performance on another dataset.
+The patient-bootstrap intervals summarize subject-level variation within the test cohort named in each analysis. The label regions are nested, and their probabilities refer to the image-defined foreground. Each perturbation uses a specified zero reference. The study provides no estimate of diagnostic safety, explanation usefulness to clinicians, or performance on another dataset.

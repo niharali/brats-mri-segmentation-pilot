@@ -1,75 +1,114 @@
-BraTS MRI segmentation pilot
-============================
-Run commands from the directory containing this file. Start with Python 3.12
-(the independent repeat used 3.12.16). Keep archived files in place. Fresh
-outputs go in a separate directory beside the project.
+Running the BraTS segmentation study
+====================================
 
-1. Prepare the environment
+Run the commands below from the directory containing this file. The recorded CPU analyses used Python 3.12.16. The
+requirements file pins the scientific and notebook packages for installation.
+
+1. Set up the environment
 
    python -m venv .venv
    source .venv/bin/activate
    python -m pip install -r requirements.txt
 
-   On Windows PowerShell, activate with .\.venv\Scripts\Activate.ps1 .
-   The requirements file is used by the scripts and the notebook replay.
-   A CPU is sufficient. The neural implementation uses NumPy.
+   On Windows PowerShell activate with .\.venv\Scripts\Activate.ps1. A CPU is
+   sufficient. Use a new output name on every run. Commands using an absolute
+   example path require replacing it with an existing directory on your system.
 
-2. View or rerun the notebook without downloading images
+2. Review or replay the results without MRI files
 
-   Open BraTS_Reviewer_Analysis.ipynb in a notebook viewer. Tables and two
-   aggregate plots are embedded. To re-execute every analytical cell with
-   the bundled records and retain its outputs, run:
+   Open BraTS_Reviewer_Analysis.ipynb to read the executed tables and figures.
+   To execute its cells against the bundled study measurements and figures:
 
-   python replay_notebook.py --out ../BraTS_analysis_replay.ipynb
+   python replay_notebook.py --out ../brats_replay.ipynb
 
-   The replay executes the cells in IPython and writes a new version-4
-   notebook. Subject-count tables are used to reconstruct Dice and the paired
-   statistical comparisons. Use a new output name on each repeat.
+   To recompute the paired forest analysis, selective error/coverage and circuit
+   and volumetric derivative checks from bundled records, run:
 
-3. Rerun from the MRI volumes
+   python reproduce_revision.py --out ../brats_review_records
 
-   Obtain the source through authorized BraTS access. Replace /path/to/Brats2023
-   with the directory containing the BraTS-GLI-xxxxx-000 first-visit folders.
-   Each visit requires t1n, t1c, t2w, t2f, and seg NIfTI files. This release
-   records container hashes for its 120 uncompressed files. For a .nii.gz
-   copy, preserve the original inputs, decompress into a separate directory
-   and compare hashes. Investigate differences before comparing results.
+   The runner also executes the empty external-cohort intake template. Its zero
+   subject count is an input check. The JSON receipt lists the stages skipped
+   for missing MRIs. Logs, tables and a per-stage receipt are in the new folder.
 
-   python reproduce_study.py --data "/path/to/Brats2023" --out "../brats_fresh" --jobs 1
+3. Prepare the original and supplemental MRI data
 
-   Use a fresh output path outside both the code and scan directories.
-   The default links only the selected scans, then checks their SHA-256
-   digests. Add --copy on a system without symlink support. The 120 source
-   volumes total about 2.5 GiB; --copy duplicates those selected files.
-   --jobs 1 through --jobs 4 controls simultaneous neural fits. The original
-   forest uses two threads and the neural models use one BLAS thread per fit.
+   Use an authorized copy of BraTS 2023 Adult Glioma. The original 24 visit IDs
+   are in reproduce/selected_cases.txt. The original 16/8 train/test split is
+   in segmentation/results/hybrid/split.csv. The 16 supplemental IDs are in
+   unseen_evaluation/results/supplemental_visits.txt. Each source directory
+   must be the direct parent of its BraTS-GLI-xxxxx-000 visit folders. A full
+   collection can supply all groups. Each visit needs files with the exact
+   visit name followed by -t1c.nii, -t1n.nii, -t2f.nii, -t2w.nii and -seg.nii.
+   The verification digests describe uncompressed files. Decompress any .nii.gz
+   copies into a separate folder and preserve their original file names.
 
-   Sequence: verify data, refit the smoothed-feature forest, time it,
-   refit the patch-matched forest, check gradients, retrain five neural
-   variants with five seeds, generate the paired tables, run regional
-   calibration and local patch deletion, perturb the original forest,
-   compute grouped Shapley values, then build the study figures.
-   Keep fresh/selected, forest.joblib and individual-level image outputs
-   local. These files are generated under the directory named by --out.
+4. Run all reviewer experiments using MRI data
 
-4. Compare the new run to the archived results, then open its notebook
+   python reproduce_revision.py --pilot-data /path/to/pilot --extension-data /path/to/extension --out ../brats_review_full
 
-   python compare_rerun.py --results "../brats_fresh" --receipt "../brats_fresh/replay_comparison.json"
-   python replay_notebook.py --results "../brats_fresh" --out "../brats_fresh/analysis.ipynb"
+   The pilot and extension arguments may point to the same full collection.
+   For separate training and test folders, supply --train-data and --test-data
+   in place of --pilot-data. You can supply only --test-data to rerun tests
+   on the original eight, or only --extension-data to rerun native-grid scoring
+   against the archived origin-phase counts. Mixed inputs enable each stage
+   whose required groups are present. A supplied group must be complete; the
+   runner verifies its files against the recorded digests before processing.
 
-   The comparison checks splits, case IDs, image hashes, region counts,
-   neural weight arrays, regional calibration and attribution summaries.
-   Timings are reported separately because they depend on system load.
-   The original and repeat medians are recorded in reproduce/run_comparison.json.
+   Inputs                     Analyses
+   Archived records only      Forest comparison, selective error/coverage,
+                              circuit and 3-D derivative checks, empty intake
+   Original eight test MRIs   Explanation controls, matched-head explanations,
+                              blur sensitivity/plot, HTTP loopback timings
+   Extension + training MRIs  Six frozen-model comparisons on the 16 additional
+                              subjects (five archived neural fits and a forest
+                              reconstructed from the original training patches)
+   Extension MRIs             Frozen hybrid native-grid evaluation
+   All 40 subjects            Compact 3-D U-Net training and both test cohorts
 
-5. Run only the two additional reviewer analyses, if desired
+   The runner uses the archived primary checkpoints for the revised tests. It
+   records verified input counts, completed or skipped stages and logs in
+   revision_run.json. Processing stops if an enabled stage fails. Use a new
+   output path for a repeat. Fresh and archived revision outputs have matching
+   subdirectory names. The CPU timing stage opens an ephemeral loopback HTTP
+   port. Timings depend on the machine and current system load.
 
-   The following use a source MRI directory containing the selected cases.
-   Choose output directories that do not already exist.
+5. Refit the original pilot from MRI files
 
-   python matched_forest/evaluate.py --data "/path/to/Brats2023" --cases reproduce/selected_cases.txt --out "../new_patch_forest"
-   python regional_calibration/evaluate.py --data "/path/to/Brats2023" --model-dir segmentation/results/hybrid --out "../new_regional_calibration"
+   python reproduce_study.py --data /path/to/pilot --out ../brats_original_full --jobs 1
+   python compare_rerun.py --results ../brats_original_full --receipt ../brats_original_full/replay_comparison.json
 
-   The second command consumes the archived primary hybrid checkpoint.
-   The main reproduction command consumes the freshly fitted primary checkpoint.
-   For individual program options, run a script with --help.
+   The original runner verifies 120 file hashes, refits the original forest,
+   the patch-matched forest and 25 neural fits, then regenerates the original
+   calibration, explanation and figure outputs. --jobs 1 through --jobs 4 sets
+   parallel neural fits. --copy replaces symlinks with file copies and uses
+   about 2.5 GiB more disk space. Keep source scans, fitted forest.joblib and
+   image outputs within the authorized study environment.
+
+6. Replay the complete notebook against both fresh output trees
+
+   BRATS_REVISION_RESULTS=../brats_review_full python replay_notebook.py --results ../brats_original_full --out ../brats_all_fresh.ipynb
+
+   In PowerShell, set $env:BRATS_REVISION_RESULTS = "../brats_review_full",
+   then run python replay_notebook.py --results ../brats_original_full
+   --out ../brats_all_fresh.ipynb as one command.
+   --results selects original measurements for sections 1–6. The environment
+   variable selects reviewer measurements in the later sections and requires
+   a complete reviewer run. Omitting either option reads that set of results
+   from the distributed archive. Derived times can differ between runs.
+
+7. Run the prospective studies only when their inputs exist
+
+   external_validation/PROTOCOL.md specifies independent cohort provenance,
+   contrast and label mappings, geometry checks, overlap review, the frozen
+   checkpoint, CSV templates and the command for an actual external panel.
+   The independently sourced cohort and its cross-release subject linkage
+   must be supplied by the study team.
+
+   reader_study/PROTOCOL.md contains the questionnaire prompts, scale anchors,
+   allocation, blinding and analysis rules. Use the reader_study.py allocate
+   and analyze subcommands described there with authorized, pseudonymized data.
+   The distributed reader forms are blank. Store completed forms and private
+   allocation or linkage files in the study's approved private environment.
+
+   Run python reproduce_revision.py --help or any listed evaluator with --help
+   for its command-line arguments.

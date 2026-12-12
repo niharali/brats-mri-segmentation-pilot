@@ -34,8 +34,10 @@ GRID_STRIDE = 2
 TRAIN_SAMPLES = 30000
 
 
-def read_grid(path):
-    """Read one 3D single-file NIfTI-1 image, sampled on a fixed native-index grid."""
+def read_grid(path, *, stride=GRID_STRIDE):
+    """Read one 3D NIfTI-1 image at the requested positive native-index stride."""
+    if not isinstance(stride, int) or stride < 1:
+        raise ValueError("stride must be a positive integer")
     op = gzip.open if str(path).endswith('.gz') else open
     with op(path,'rb') as stream:
         hdr = stream.read(348)
@@ -65,7 +67,7 @@ def read_grid(path):
         if len(data)!=expected:
             raise ValueError(f'Truncated NIfTI: {path.name}')
         arr = np.frombuffer(data,dtype).reshape(shape,order='F')
-        out = np.asarray(arr[::GRID_STRIDE,::GRID_STRIDE,::GRID_STRIDE], dtype=np.float32).copy()
+        out = np.asarray(arr[::stride,::stride,::stride], dtype=np.float32).copy()
         slope, intercept = fields('2f',112)
         if np.isfinite(slope) and slope!=0:
             out = out*slope + intercept

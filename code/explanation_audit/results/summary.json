@@ -1,0 +1,66 @@
+{
+  "evaluation": "Frozen primary hybrid, original eight internal test subjects, no refit",
+  "participants": 8,
+  "checked_input_sha256_count": 40,
+  "checkpoint_sha256": "8508faf9179a1b66731a1bba5708aff2e7736b07d075d9c8e4608d148180fe6e",
+  "analysis_seed": 20261212,
+  "selected_predicted_positive": 768,
+  "mixed_neighborhoods": 216,
+  "gradient_defined_localization": 216,
+  "all_512_spatial_coalitions_per_patch": true,
+  "summary_unit": "equally weighted subject",
+  "controlling_hypothesis_family": [
+    "gradient_insertion_minus_uniform_order",
+    "gradient_positive_mass_minus_occupancy"
+  ],
+  "bootstrap_seed": 20261212,
+  "bootstrap_replicates": 10000,
+  "contrasts": {
+    "gradient_insertion_minus_uniform_order": {
+      "mean": 0.11950935019448908,
+      "ci95_percentile": [
+        0.11162036791896357,
+        0.12954417590592388
+      ],
+      "p_exact_sign_flip": 0.0078125,
+      "positive_subjects": 8,
+      "leave_one_subject_out_range": [
+        0.11508684646290293,
+        0.1216852157136883
+      ],
+      "p_holm_two_contrasts": 0.015625
+    },
+    "gradient_positive_mass_minus_occupancy": {
+      "mean": 0.22248108654200344,
+      "ci95_percentile": [
+        0.20487530038385582,
+        0.2381221597439473
+      ],
+      "p_exact_sign_flip": 0.0078125,
+      "positive_subjects": 8,
+      "leave_one_subject_out_range": [
+        0.21828183457548658,
+        0.2294672403507955
+      ],
+      "p_holm_two_contrasts": 0.015625
+    }
+  },
+  "equal_subject_means": {
+    "trained_gradient_insertion_auc": 0.6361124697619003,
+    "trained_gradient_deletion_auc": 0.406663340348435,
+    "random_weight_gradient_insertion_auc": 0.49242428777175873,
+    "random_weight_gradient_deletion_auc": 0.5436038684943308,
+    "exact_spatial_shapley_insertion_auc": 0.68584197899684,
+    "exact_spatial_shapley_deletion_auc": 0.32755515922335143,
+    "uniform_random_order_insertion_auc": 0.5166031195674111,
+    "uniform_random_order_deletion_auc": 0.5166031195674111,
+    "center_first_insertion_auc": 0.567052809821369,
+    "center_first_deletion_auc": 0.4598985933594696,
+    "trained_gradient_positive_mass_inside": 0.8788704807382683,
+    "trained_gradient_reference_occupancy": 0.6563893941962649,
+    "exact_spatial_shapley_positive_mass_inside": 0.877316742304322,
+    "exact_spatial_shapley_reference_occupancy": 0.6563893941962649,
+    "random_weight_gradient_positive_mass_inside": 0.7240460021303596,
+    "random_weight_gradient_reference_occupancy": 0.6633633738472449
+  }
+}

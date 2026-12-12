@@ -1,0 +1,35 @@
+{
+  "protocol_sha256": "fbfee1ca5f0d789d012606fde96177a7644a1d1c034922b780f639c004d2abba",
+  "fitted_checkpoint_sha256": "75272562b11f38eef2d1c1853ca2f3850508f6fe5c1d786ca6e81109acf98b7b",
+  "train_subjects": 16,
+  "train_cubes": 192,
+  "cube_width": 20,
+  "central_scored_width": 8,
+  "training_target_counts": [
+    56060,
+    7963,
+    13136,
+    13093
+  ],
+  "trainable_parameters": 2628,
+  "gradient_check": {
+    "components_checked": 52,
+    "maximum_absolute_gradient_error": 6.851196953511218e-11
+  },
+  "seed": 20261212,
+  "epochs": 10,
+  "original_test": 8,
+  "same_source_extension": 16,
+  "subject_macro_dice": {
+    "original": {
+      "WT": 0.631523887268072,
+      "TC": 0.3393065062322354,
+      "ET": 0.2503469983070121
+    },
+    "extension": {
+      "WT": 0.5683586147357774,
+      "TC": 0.317001243278407,
+      "ET": 0.23579213977179678
+    }
+  }
+}

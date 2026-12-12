@@ -1,0 +1,16 @@
+{
+  "model": "Fixed primary unbottlenecked hybrid, seed 20261211",
+  "population": "Working-grid MRI foreground on the original eight test subjects.",
+  "prediction": "Binary whole-tumor event, based on 1 minus background probability.",
+  "retention": "On the ten archived probability bins [j/10,(j+1)/10), with 1 included in the last, retain negative bins j < 10 - 10*t and positive bins j >= 10*t. Middle bins are set aside.",
+  "thresholds": [
+    0.5,
+    0.8,
+    0.9
+  ],
+  "error": "Fraction of retained voxels at which the binary prediction disagrees with the reference mask.",
+  "positive_coverage": "Fraction of all reference-positive voxels that remain eligible after deferral, irrespective of prediction.",
+  "interval": "Mean of eight subject rates; unadjusted 95% percentile interval from 10000 subject bootstrap draws, shared across metrics and thresholds.",
+  "bootstrap_seed": 20261212,
+  "scope": "Descriptive, post-review thresholds. No fitting, threshold optimization or patient-level triage assessment."
+}

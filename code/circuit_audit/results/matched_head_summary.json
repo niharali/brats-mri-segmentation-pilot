@@ -1,0 +1,36 @@
+{
+  "subjects": 8,
+  "input_files_verified": 40,
+  "unique_patches": 2048,
+  "patches_per_subject": 256,
+  "unique_patch_centers_inside_reference_WT": 157,
+  "software_sampling_seed": 20261212,
+  "model_optimization_seed": 20261211,
+  "by_model": {
+    "hybrid_classical": {
+      "mean_loo_weighted_absolute_probability_error": 0.05209254726524819,
+      "mean_wt_drop_shapley_top": 0.07737947290297598,
+      "mean_wt_drop_uniform_single_modality": 0.004695633288065437,
+      "mean_wt_probability": 0.11758010697667487,
+      "max_shapley_efficiency_residual": 2.220446049250313e-16
+    },
+    "hybrid_vqc": {
+      "mean_loo_weighted_absolute_probability_error": 0.0631751042181348,
+      "mean_wt_drop_shapley_top": 0.0800511694396846,
+      "mean_wt_drop_uniform_single_modality": -0.0054109011180116795,
+      "mean_wt_probability": 0.11998769475030713,
+      "max_shapley_efficiency_residual": 2.220446049250313e-16
+    }
+  },
+  "matched_circuit_probability_angle_gradients_checked": 8192,
+  "maximum_circuit_probability_gradient_difference": 5.960464477539062e-07,
+  "exact_shapley_masks": 16,
+  "checkpoint_sha256": {
+    "hybrid_classical": "8e6f632e38523a8264fab6e868a400d10d738a537abcaea4e2b40d6e74e8586f",
+    "hybrid_vqc": "5451c29058d8335c5787c81161a3f2b87edb1b4f5926dc5e68e6b9502b8a46bf"
+  },
+  "population": "Uniform MRI-supported stride-two centers, identical samples for both frozen models. Labels used solely to count sampled tumor centers after selection.",
+  "surrogate": "Four binary contrast indicators and intercept fitted to 15 masks using weighted least squares. Leave out each mask once; aggregate held-mask absolute WT probability errors with weights exp(-((1 - included_fraction)/0.5)^2).",
+  "gradient": "Probability gradient taken with respect to the four encoded angles before their input RY gates. Analytic reverse mode compared with shifts of each gate by +/- pi/2 applied to Pauli-Z expectations, then classical linear-readout/softmax chain rule.",
+  "scope": "Post-hoc algorithmic explanation metrics in eight original test subjects. No reader outcomes, quantum hardware, or acceleration measurement."
+}

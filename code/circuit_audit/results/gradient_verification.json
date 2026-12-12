@@ -1,0 +1,16 @@
+{
+  "checkpoint_sha256": "5451c29058d8335c5787c81161a3f2b87edb1b4f5926dc5e68e6b9502b8a46bf",
+  "software_probes": 64,
+  "clinical_samples": 0,
+  "seed": 20261212,
+  "observables": 4,
+  "differentiated_angles": 12,
+  "input_angles": 4,
+  "trainable_angles": 8,
+  "derivative_values": 3072,
+  "maximum_output_difference": 3.318040497912733e-07,
+  "maximum_derivative_difference": 2.885934330398854e-07,
+  "tolerance": 1e-05,
+  "passed": true,
+  "scope": "Deterministic rotation-angle software probes checked against independent dense simulation. No MRI cases or clinical outcomes in this check."
+}

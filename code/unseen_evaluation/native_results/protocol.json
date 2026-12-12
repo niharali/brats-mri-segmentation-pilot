@@ -1,0 +1,9 @@
+{
+  "model": "hybrid",
+  "checkpoint_sha256": "8508faf9179a1b66731a1bba5708aff2e7736b07d075d9c8e4608d148180fe6e",
+  "subjects": 16,
+  "native_voxels_scored": 142848000,
+  "native_voxels_within_support": 23860030,
+  "n_verified_origin_subject_region_counts": 48,
+  "scope": "Unchanged primary model trained on stride-two patches. Dense prediction over eight interleaved native-index parity grids. Each axial neighbor remains two native voxels from its center. At the volume boundary each phase replicates its own outermost voxel. No interpolation or refitting. Original nonzero intensity statistics fitted per case on the origin-aligned stride-two grid and applied across the native volume."
+}

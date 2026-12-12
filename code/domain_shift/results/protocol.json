@@ -1,0 +1,24 @@
+{
+  "subjects": 8,
+  "input_hashes_checked": 40,
+  "archived_identity_counts_reproduced": 24,
+  "model": "fixed unbottlenecked CNN-attention hybrid",
+  "optimization_seed": 20261211,
+  "model_sha256": "8508faf9179a1b66731a1bba5708aff2e7736b07d075d9c8e4608d148180fe6e",
+  "sigma_in_2mm_voxels": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "sigma_in_mm": [
+    0.0,
+    2.0,
+    4.0
+  ],
+  "brain_support": "unchanged union of nonzero input contrast supports",
+  "operation": "Within-support isotropic Gaussian blur of each standardized contrast, constant zero padding, support-normalized convolution, truncate=4 sigma (SciPy default), unchanged working grid and reference masks",
+  "inference": "Frozen weights and preprocessing. No training, tuning or adaptation; labels used for scoring only.",
+  "intervals": "Unadjusted percentile intervals paired across eight subjects, 10000 draws",
+  "seed": 20261212,
+  "scope": "Simulated spatial blur of the original eight internal test MRIs; no external patients or sites."
+}
